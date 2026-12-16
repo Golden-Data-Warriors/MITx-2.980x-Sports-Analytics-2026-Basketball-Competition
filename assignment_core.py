@@ -543,7 +543,8 @@ def predict_ml_model(tracking, model, threshold=0.5, force_assignment=True):
 # COMBINED PREDICTIONS
 # =============================================================
 
-def combine_predictions(cost_matrices, offensive_ids):
+
+def combine_predictions(cost_matrices, offensive_ids, weights=None):
     cost_matrices = [np.asarray(matrix, dtype=float) for matrix in cost_matrices]
 
     if not cost_matrices:
@@ -557,6 +558,27 @@ def combine_predictions(cost_matrices, offensive_ids):
     if any(matrix.shape != expected_shape for matrix in cost_matrices):
         raise ValueError("All cost-matrix arrays must have the same shape.")
 
+    n_models = len(cost_matrices)
+
+    # Default: equal weighting across all prediction sources.
+    if weights is None:
+        weights = np.full(n_models, 1.0 / n_models)
+    else:
+        weights = np.asarray(weights, dtype=float)
+
+        if weights.shape != (n_models,):
+            raise ValueError(
+                f"Expected {n_models} weights, got {len(weights)}."
+            )
+
+        if not np.isfinite(weights).all() or np.any(weights < 0):
+            raise ValueError("Weights must be finite and non-negative.")
+
+        if weights.sum() <= 0:
+            raise ValueError("At least one weight must be positive.")
+
+        weights = weights / weights.sum()
+
     T = expected_shape[0]
     offensive_ids = np.asarray(offensive_ids)
 
@@ -566,13 +588,26 @@ def combine_predictions(cost_matrices, offensive_ids):
     combined_predictions = np.full((T, 5), -1, dtype=int)
 
     for t in range(T):
-        valid_matrices = [matrix[t] for matrix in cost_matrices if np.isfinite(matrix[t]).all()]
 
-        if not valid_matrices:
+        valid_indices = [
+            i for i, matrix in enumerate(cost_matrices)
+            if np.isfinite(matrix[t]).all() and weights[i] > 0
+        ]
+
+        if not valid_indices:
             continue
 
-        combined_cost_matrix = np.mean(valid_matrices, axis=0)
+        valid_weights = weights[valid_indices]
+        valid_weights = valid_weights / valid_weights.sum()
+
+        combined_cost_matrix = np.average(
+            np.stack([cost_matrices[i][t] for i in valid_indices]),
+            axis=0,
+            weights=valid_weights
+        )
+
         defender_indices, offense_indices = linear_sum_assignment(combined_cost_matrix)
+
         combined_predictions[t, defender_indices] = offensive_ids[offense_indices]
 
     return combined_predictions
@@ -623,18 +658,44 @@ def combine_predictions_temporal(cost_matrices, tracking, config):
 
     predictions = np.full((T, 5), -1, dtype=int)
 
-    # Combine the prediction sources.
+    # Combine the prediction sources using configurable weights.
+    weights = np.asarray(
+        config.get("prediction_weights", [1.0 / len(cost_matrices)] * len(cost_matrices)),
+        dtype=float
+    )
+
+    if weights.shape != (len(cost_matrices),):
+        raise ValueError(
+            f"Expected {len(cost_matrices)} prediction weights, "
+            f"got {len(weights)}."
+        )
+
+    if not np.isfinite(weights).all() or np.any(weights < 0):
+        raise ValueError("Prediction weights must be finite and non-negative.")
+
+    if weights.sum() <= 0:
+        raise ValueError("At least one prediction weight must be positive.")
+
+    weights /= weights.sum()
+
     combined_costs = np.full((T, 5, 5), np.nan)
 
     for t in range(T):
-        valid = [
-            matrix[t]
-            for matrix in cost_matrices
-            if np.isfinite(matrix[t]).all()
+
+        valid_indices = [
+            i for i, matrix in enumerate(cost_matrices)
+            if np.isfinite(matrix[t]).all() and weights[i] > 0
         ]
 
-        if valid:
-            combined_costs[t] = np.mean(valid, axis=0)
+        if valid_indices:
+            valid_weights = weights[valid_indices]
+            valid_weights /= valid_weights.sum()
+
+            combined_costs[t] = np.average(
+                np.stack([cost_matrices[i][t] for i in valid_indices]),
+                axis=0,
+                weights=valid_weights
+            )
 
     # Process each independent block.
     for block in np.unique(blocks):
