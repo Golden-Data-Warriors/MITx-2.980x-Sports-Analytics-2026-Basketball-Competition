@@ -2,20 +2,20 @@
 Overall frame-weighted accuracy:
 Ideal defender location baseline: 0.8356155765722314
 Closest offensive player baseline: 0.8420324197370352
-MLP: 0.8499381382766792
-Random Forest: 0.8629186151362006
-Combined model: 0.8747037976807096
+MLP: 0.8538805125086502
+Random Forest: 0.8568582632583304
+Combined model: 0.8780380397173234
 MLP confusion matrix:
-[[183592   7156]
- [  7156  40531]]
+[[183780   6968]
+ [  6968  40719]]
 Random Forest confusion matrix:
-[[184211   6537]
- [  6537  41150]]
+[[183922   6826]
+ [  6826  40861]]
 Combined model confusion matrix:
-[[184773   5975]
- [  5975  41712]]
-MLP out-of-fold ROC AUC: 0.9486
-Random Forest out-of-fold ROC AUC: 0.9556
+[[184932   5816]
+ [  5816  41871]]
+MLP out-of-fold ROC AUC: 0.9461
+Random Forest out-of-fold ROC AUC: 0.9495
 
 
 
@@ -45,5 +45,3 @@ RF_PARAMETERS = {
     "n_jobs": -1,
     "random_state": 17,
 }
-
-{"switch_penalty_feet_seconds": 0.90, "minimum_assignment_seconds": 1.5}

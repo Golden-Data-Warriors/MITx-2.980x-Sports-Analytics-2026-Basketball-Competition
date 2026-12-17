@@ -25,6 +25,7 @@ from sklearn.metrics import confusion_matrix, roc_curve, roc_auc_score
 from sklearn.impute import SimpleImputer
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
 from sklearn.model_selection import KFold
 
 
@@ -87,6 +88,7 @@ def create_mlp_pipeline(mlp_parameters=None):
     return make_pipeline(
         SimpleImputer(strategy="median", keep_empty_features=True),
         StandardScaler(),
+        PCA(n_components=0.99),
         MLPClassifier(**mlp_parameters)
     )
 
@@ -98,6 +100,8 @@ def create_random_forest_pipeline(rf_parameters=None):
 
     return make_pipeline(
         SimpleImputer(strategy="median", keep_empty_features=True),
+        StandardScaler(),
+        PCA(n_components=0.99),
         RandomForestClassifier(**rf_parameters)
     )
 
