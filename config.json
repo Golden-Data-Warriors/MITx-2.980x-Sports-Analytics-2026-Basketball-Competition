@@ -1,1 +1,1 @@
-{"switch_penalty_feet_seconds": 0.90, "minimum_assignment_seconds": 1.5, "prediction_weights": [0.25, 0.25, 0.25, 0.25]}
+{"switch_penalty_feet_seconds": 1.0, "minimum_assignment_seconds": 1.0, "prediction_weights": [0.2, 0.2, 0.2, 0.4]}
