@@ -26,7 +26,7 @@ Recent advances in athlete-tracking technologies have created new opportunities 
 To accomplish these goals, we created a combined model, consisting of two distance-based baseline models (offensive player closeness + ideal defender location), a multilayer perceptron (MLP) and a random forest (RF).
 For each model, a cost matrix describing the cost of each of the possible 5x5 = 25 pairings is created. For the final model, these cost matrices are combined (via a weighted average with configurable weights). The combined cost matrix is a Linear Assignment Problem (LAP) that is sovled by the Jonker-Volgenant algorithm (https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html).
 
-![Model Overview](model_components_with_fusion_section.pdf)
+![Model Overview](model_components_with_fusion_section.png)
 
 The two machine learning models are designed to process 15 spatial and temporal features.
 
