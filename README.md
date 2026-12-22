@@ -1,6 +1,10 @@
+# MITx 2.980x Sports Analytics Course
+
+Sports Analytics is an MIT graduate-level, project-based course in which learners work in teams to solve authentic challenges in the sports industry. The course combines technical topics such as statistics, machine learning, engineering, and data visualization with team-based project strategy and communication, so learners can create a portfolio-quality final deliverable that is meaningful and shareable with sports practitioners.
+More information about the course can be found here: https://learn.mit.edu/courses/course-v1:MITxT+2.980x
 
 
-# Defensive Assignment Model - Basketball Project for the MITx 2.980x Sports Analytics Course
+# Basketball Project - Defensive Assignment Model
 
 Recent advances in athlete-tracking technologies have created new opportunities for basketball analytics. While existing approaches have primarily focused on offensive performance, defensive analysis remains more challenging due to the dynamic and often ambiguous nature of defensive responsibilities. In particular, evaluating defensive performance requires identifying which defender is responsible for guarding each offensive player at any given moment. The objective of this project is to develop a robust framework for identifying defensive assignments using high-resolution player-tracking data. By accounting for complex defensive behaviors such as switches, help defense, and rotations, the proposed system aims to infer defensive matchups accurately and reliably, providing a foundation for more comprehensive downstream tasks, e.g., evaluation of individual defender performance or team-level defensive analysis.
 
