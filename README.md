@@ -1,6 +1,22 @@
 # MITx 2.980x Sports Analytics Course
 
 Sports Analytics is an MIT graduate-level, project-based course in which learners work in teams to solve authentic challenges in the sports industry. The course combines technical topics such as statistics, machine learning, engineering, and data visualization with team-based project strategy and communication, so learners can create a portfolio-quality final deliverable that is meaningful and shareable with sports practitioners.
+Learners will grow their technical foundation, then team up on an open-ended project in football, basketball, or cricket, working through staged deliverables and culminating in a final algorithm that will be evaluated on unseen data in a competition against other learner teams.
+
+Unlike traditional problem sets with single correct answers, these projects focus on practical solutions to authentic sports industry questions. Learners will learn to frame complex problems, analyze data, evaluate models, iterate on methods, refine solutions, and translate findings into actionable recommendations.
+
+After completing this course, learners should be able to:
+
+Apply statistics, machine learning, data analysis, and engineering skills to real-world challenges in sports industries.
+- Gain hands-on experience working with authentic datasets from football, basketball, and cricket.
+- Define and scope open-ended projects in the sports domain, adapting as the project evolves.
+- Build practical skills in data visualization, model evaluation, project development, strategy, and technical communication.
+- Execute projects to produce deliverables that are meaningful to sports practitioners.
+- Communicate technical insights effectively to audiences such as sports organization management, analysts, coaches, engineers, business leaders, and players.
+- Develop a portfolio-quality project that demonstrates the ability to solve open-ended, real-world problems.
+
+Data science and artificial intelligence are transforming the sports industry. Professional teams, leagues, wearable technology companies, sports startups, and other organizations increasingly rely on data-driven insights to improve athlete performance, optimize strategy and operations, evaluate player health, design innovative products, enhance fan experiences, and drive innovation. The analytical, strategic, communication, and project management skills developed in this course are also transferable across industries including healthcare, manufacturing, finance, and product development.
+
 More information about the course can be found here: https://learn.mit.edu/courses/course-v1:MITxT+2.980x
 
 
