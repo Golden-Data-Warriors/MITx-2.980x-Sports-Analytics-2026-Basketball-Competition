@@ -11,26 +11,26 @@ The two machine learning models are designed to process 15 spatial and temporal 
 
 Spatial features describe the relative positioning of defenders, offensive players, the ball, and the defended hoop. They also capture defensive proximity, positioning relative to an ideal defensive location, and the degree of defensive pressure on an offensive player.
 The 12 spatial features are:
-    0: Normalized horizontal distance between defender and offensive player.
-    1: Normalized vertical distance between defender and offensive player.
-    2: Normalized horizontal distance between defender and ideal defensive location.
-    3: Normalized vertical distance between defender and ideal defensive location.
-    4: Normalized horizontal distance between defender and ball.
-    5: Normalized vertical distance between defender and ball.
-    6: Normalized horizontal distance between defender and defended hoop.
-    7: Normalized vertical distance between defender and defended hoop.
-    8: Defender's distance rank among all defenders relative to the offensive player (1 = closest).
-    9: Offensive player's distance rank among all offensive players relative to the defender (1 = closest).
-    10: Binary indicator specifying whether at least two defenders are within three feet of the offensive player.
-    11: Binary indicator specifying whether at least two defenders are within six feet of the offensive player.
+- **0:** Normalized horizontal distance between defender and offensive player.
+- **1:** Normalized vertical distance between defender and offensive player.
+- **2:** Normalized horizontal distance between defender and ideal defensive location.
+- **3:** Normalized vertical distance between defender and ideal defensive location.
+- **4:** Normalized horizontal distance between defender and ball.
+- **5:** Normalized vertical distance between defender and ball.
+- **6:** Normalized horizontal distance between defender and defended hoop.
+- **7:** Normalized vertical distance between defender and defended hoop.
+- **8:** Defender's distance rank among all defenders relative to the offensive player (1 = closest).
+- **9:** Offensive player's distance rank among all offensive players relative to the defender (1 = closest).
+- **10:** Binary indicator specifying whether at least two defenders are within three feet of the offensive player.
+- **11:** Binary indicator specifying whether at least two defenders are within six feet of the offensive player.
 
 Horizontal distances are normalized by court length (94 feet), while vertical distances are normalized by court width (50 feet).
 Horizontal distances are directionally adjusted so that the defended hoop is treated consistently regardless of which side of the court the defense is protecting.
 
 The three temporal features capture similarities between offensive and defensive movement patterns and the progression of time:
-    12: Normalized velocity cross-correlation between the offensive player and defender.
-    13: Normalized acceleration cross-correlation between the offensive player and defender.
-    14: Normalized game time, representing the relative position of the current timestep within the tracking sequence.
+- **12:** Normalized velocity cross-correlation between the offensive player and defender.
+- **13:** Normalized acceleration cross-correlation between the offensive player and defender.
+- **14:** Normalized game time, representing the relative position of the current timestep within the tracking sequence.
 
 Velocity and acceleration cross-correlations compare the offensive player's movement with the defender's movement 0.4 seconds (10 frames) later. This fixed time lag captures delayed defensive reactions to offensive movement. The correlations are calculated using a centered four-second window around each timestep, clipped at possession boundaries.
 
