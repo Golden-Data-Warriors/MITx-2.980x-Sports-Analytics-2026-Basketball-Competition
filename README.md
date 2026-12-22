@@ -1,8 +1,44 @@
 
 
-# Defensive Assignment Model - Basketball Project for the MITxT 2.980x Sports Analytics Course
+# Defensive Assignment Model - Basketball Project for the MITx 2.980x Sports Analytics Course
 
-This project trains two classifiers for defensive matchup prediction and provides the `Model` adapter used by the submission/evaluation environment (Codabench).
+Recent advances in athlete-tracking technologies have created new opportunities for basketball analytics. While existing approaches have primarily focused on offensive performance, defensive analysis remains more challenging due to the dynamic and often ambiguous nature of defensive responsibilities. In particular, evaluating defensive performance requires identifying which defender is responsible for guarding each offensive player at any given moment. The objective of this project is to develop a robust framework for identifying defensive assignments using high-resolution player-tracking data. By accounting for complex defensive behaviors such as switches, help defense, and rotations, the proposed system aims to infer defensive matchups accurately and reliably, providing a foundation for more comprehensive downstream tasks, e.g., evaluation of individual defender performance or team-level defensive analysis.
+
+To accomplish these goals, we created a combined model, consisting of two distance-based baseline models (distance-based + ideal defender location), a multilayer perceptron (MLP) and a random forest (RF).
+For each model, a cost matrix describing each of possible 5x5 = 25 pairings is created. For the final model, these cost matrices are combined (via a weighted average with configurable weights). The combined cost matrix is a Linear Assignment Problem (LAP) that is sovled by the Jonker-Volgenant algorithm (https://docs.scipy.org/doc/scipy/reference/generated/scipy.optimize.linear_sum_assignment.html).
+
+The two machine learning models are designed to process 15 spatial and temporal features.
+
+Spatial features describe the relative positioning of defenders, offensive players, the ball, and the defended hoop. They also capture defensive proximity, positioning relative to an ideal defensive location, and the degree of defensive pressure on an offensive player.
+The 12 spatial features are:
+    0: Normalized horizontal distance between defender and offensive player.
+    1: Normalized vertical distance between defender and offensive player.
+    2: Normalized horizontal distance between defender and ideal defensive location.
+    3: Normalized vertical distance between defender and ideal defensive location.
+    4: Normalized horizontal distance between defender and ball.
+    5: Normalized vertical distance between defender and ball.
+    6: Normalized horizontal distance between defender and defended hoop.
+    7: Normalized vertical distance between defender and defended hoop.
+    8: Defender's distance rank among all defenders relative to the offensive player (1 = closest).
+    9: Offensive player's distance rank among all offensive players relative to the defender (1 = closest).
+    10: Binary indicator specifying whether at least two defenders are within three feet of the offensive player.
+    11: Binary indicator specifying whether at least two defenders are within six feet of the offensive player.
+
+Horizontal distances are normalized by court length (94 feet), while vertical distances are normalized by court width (50 feet).
+Horizontal distances are directionally adjusted so that the defended hoop is treated consistently regardless of which side of the court the defense is protecting.
+
+The three temporal features capture similarities between offensive and defensive movement patterns and the progression of time:
+    12: Normalized velocity cross-correlation between the offensive player and defender.
+    13: Normalized acceleration cross-correlation between the offensive player and defender.
+    14: Normalized game time, representing the relative position of the current timestep within the tracking sequence.
+
+Velocity and acceleration cross-correlations compare the offensive player's movement with the defender's movement 0.4 seconds (10 frames) later. This fixed time lag captures delayed defensive reactions to offensive movement. The correlations are calculated using a centered four-second window around each timestep, clipped at possession boundaries.
+
+Velocity and acceleration are estimated from player tracking coordinates using Savitzky-Golay filtering when sufficient frames are available. The normalized cross-correlations measure the similarity in movement direction and magnitude, with values generally ranging from -1 to 1. Positive values indicate similar movement, negative values indicate opposing movement, and values near zero indicate little directional similarity.
+
+Game time is normalized to the interval [0, 1], where 0 represents the beginning and 1 represents the end of the tracking sequence.
+
+This project provides a graphical annotation tool for creating and editing defensive matchup labels, code to train and evaluate the MLP and RF classifier as well as the combined model for defensive matchup prediction, and provides the `Model` adapter used by the submission/evaluation environment (Codabench).
 
 ## Project files
 
