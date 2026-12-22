@@ -6,8 +6,7 @@ Learners will grow their technical foundation, then team up on an open-ended pro
 Unlike traditional problem sets with single correct answers, these projects focus on practical solutions to authentic sports industry questions. Learners will learn to frame complex problems, analyze data, evaluate models, iterate on methods, refine solutions, and translate findings into actionable recommendations.
 
 After completing this course, learners should be able to:
-
-Apply statistics, machine learning, data analysis, and engineering skills to real-world challenges in sports industries.
+- Apply statistics, machine learning, data analysis, and engineering skills to real-world challenges in sports industries.
 - Gain hands-on experience working with authentic datasets from football, basketball, and cricket.
 - Define and scope open-ended projects in the sports domain, adapting as the project evolves.
 - Build practical skills in data visualization, model evaluation, project development, strategy, and technical communication.
