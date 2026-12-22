@@ -38,7 +38,7 @@ Velocity and acceleration are estimated from player tracking coordinates using S
 
 Game time is normalized to the interval [0, 1], where 0 represents the beginning and 1 represents the end of the tracking sequence.
 
-This project provides a graphical annotation tool for creating and editing defensive matchup labels, code to train and evaluate the MLP and RF classifier as well as the combined model for defensive matchup prediction, and provides the `Model` adapter used by the submission/evaluation environment (Codabench).
+This project provides a graphical annotation tool for creating and editing defensive matchup labels, code to train and evaluate the MLP and RF classifier as well as the combined model, and the `Model` adapter used by the submission/evaluation environment (Codabench).
 
 ## Project files
 
